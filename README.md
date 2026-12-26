@@ -25,3 +25,14 @@ Configure the host Firebase project and Google Services plugin. Add application 
 ## Publish
 
 Push source to the default branch, then push a version tag such as `v1.0.0`. The GitHub Actions workflow publishes Maven artifacts to the `maven-releases` branch. Check the workflow result before consuming the version. Use a new tag and version for each release.
+
+## Related repositories
+
+- [Messages Launcher](https://github.com/Dodiya-Vivek/Messages_Launcher) — Android SMS/MMS app.
+- [Android-Launcher-Library](https://github.com/Dodiya-Vivek/Android-Launcher-Library) — companion Android library.
+
+## Build locally
+
+~~~powershell
+.\gradlew.bat assembleRelease publishReleasePublicationToMavenLocal
+~~~
