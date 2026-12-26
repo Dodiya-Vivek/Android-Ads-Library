@@ -1,0 +1,41 @@
+name: Publish Maven library
+on:
+  push:
+    tags:
+      - "v*"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          chmod +x gradlew
+          ./gradlew publishReleasePublicationToMavenLocal "-Dmaven.repo.local=$RUNNER_TEMP/maven" "-PLIB_VERSION=$version"
+          if git ls-remote --exit-code --heads origin maven-releases >/dev/null 2>&1; then
+            git fetch origin maven-releases
+            git worktree add --detach "$RUNNER_TEMP/published" FETCH_HEAD
+          else
+            git worktree add --detach "$RUNNER_TEMP/published" HEAD
+            git -C "$RUNNER_TEMP/published" switch --orphan maven-releases
+          fi
+          cp -a "$RUNNER_TEMP/maven/." "$RUNNER_TEMP/published/"
+          git -C "$RUNNER_TEMP/published" config user.name "github-actions[bot]"
+          git -C "$RUNNER_TEMP/published" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$RUNNER_TEMP/published" add .
+          if ! git -C "$RUNNER_TEMP/published" diff --cached --quiet; then
+            git -C "$RUNNER_TEMP/published" commit -m "Publish $GITHUB_REF_NAME"
+            git -C "$RUNNER_TEMP/published" push origin HEAD:refs/heads/maven-releases
+          fi
