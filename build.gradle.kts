@@ -4,7 +4,7 @@ plugins {
     id("maven-publish")
 }
 group = "com.github.dodiya-vivek.android_ads"
-version = providers.gradleProperty("LIB_VERSION").getOrElse("1.0.0")
+version = providers.gradleProperty("LIB_VERSION").getOrElse("1.0.1")
 android {
     namespace = "com.messages.adskit"
     compileSdk = 35

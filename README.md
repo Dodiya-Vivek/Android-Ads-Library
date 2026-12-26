@@ -13,7 +13,7 @@ maven { url = uri("https://raw.githubusercontent.com/Dodiya-Vivek/Android-Ads-Li
 Add this dependency in the app module.
 
 ```kotlin
-implementation("com.github.dodiya-vivek.android_ads:ads-kit:1.0.0")
+implementation("com.github.dodiya-vivek.android_ads:ads-kit:1.0.1")
 ```
 
 Requires Android API 26 or later and JDK 17 to build. The library registers its components through the merged manifest.
@@ -24,12 +24,12 @@ Configure the host Firebase project and Google Services plugin. Add application 
 
 ## Publish
 
-Push source to the default branch, then push a version tag such as `v1.0.0`. The GitHub Actions workflow publishes Maven artifacts to the `maven-releases` branch. Check the workflow result before consuming the version. Use a new tag and version for each release.
+Push source to the default branch, then push a version tag such as `v1.0.1`. The GitHub Actions workflow publishes Maven artifacts to the `maven-releases` branch. Check the workflow result before consuming the version. Use a new tag and version for each release.
 
 ## Related repositories
 
-- [Messages Launcher](https://github.com/Dodiya-Vivek/Messages_Launcher) — Android SMS/MMS app.
-- [Android-Launcher-Library](https://github.com/Dodiya-Vivek/Android-Launcher-Library) — companion Android library.
+- [Messages Launcher](https://github.com/Dodiya-Vivek/Messages_Launcher) â€” Android SMS/MMS app.
+- [Android-Launcher-Library](https://github.com/Dodiya-Vivek/Android-Launcher-Library) â€” companion Android library.
 
 ## Build locally
 
